@@ -1,0 +1,44 @@
+#include <iostream>
+#include <vector>
+#include <climits> // for INT_MAX
+using namespace std;
+
+// Function to compute sum of smallest values on each anti-diagonal
+int sumOfAntiDiagonalMin(const vector<vector<int>>& matrix) {
+    if (matrix.empty() || matrix[0].empty()) return 0;
+
+    int rows = matrix.size();
+    int cols = matrix[0].size();
+    int numDiagonals = rows + cols - 1;
+
+    // Initialize min values for each anti-diagonal
+    vector<int> minValues(numDiagonals, INT_MAX);
+
+    // Traverse matrix
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            int diagIndex = i + j;
+            minValues[diagIndex] = min(minValues[diagIndex], matrix[i][j]);
+        }
+    }
+
+    // Sum of minimums
+    int totalSum = 0;
+    for (int val : minValues) {
+        totalSum += val;
+    }
+
+    return totalSum;
+}
+
+int main() {
+    vector<vector<int>> matrix = {
+        {3, 5, 1},
+        {7, 2, 9},
+        {4, 8, 6}
+    };
+
+    cout << "Sum of smallest values on each anti-diagonal = "
+         << sumOfAntiDiagonalMin(matrix) << endl;
+    return 0;
+}

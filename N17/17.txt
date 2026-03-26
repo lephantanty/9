@@ -1,0 +1,41 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Function to check if a number is perfect
+bool isPerfect(int n) {
+    if (n <= 1) return false;
+    int sum = 1; // 1 is always a divisor
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            sum += i;
+            if (i != n / i) sum += n / i; // add paired divisor
+        }
+    }
+    return sum == n;
+}
+
+// Function to compute sum of perfect numbers in a matrix
+int sumOfPerfectNumbers(const vector<vector<int>>& matrix) {
+    int totalSum = 0;
+    for (const auto& row : matrix) {
+        for (int val : row) {
+            if (isPerfect(val)) {
+                totalSum += val;
+            }
+        }
+    }
+    return totalSum;
+}
+
+int main() {
+    vector<vector<int>> matrix = {
+        {6, 5, 28},
+        {12, 496, 7},
+        {8, 9, 10}
+    };
+
+    cout << "Sum of perfect numbers in matrix = "
+         << sumOfPerfectNumbers(matrix) << endl;
+    return 0;
+}

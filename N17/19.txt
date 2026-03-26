@@ -1,0 +1,36 @@
+#include <iostream>
+#include <vector>
+#include <algorithm> // for min
+
+using namespace std;
+
+// Function to compute average of minimums in each column
+double averageOfColumnMin(const vector<vector<int>>& matrix) {
+    if (matrix.empty() || matrix[0].empty()) return 0.0;
+
+    int rows = matrix.size();
+    int cols = matrix[0].size();
+    double sumMin = 0;
+
+    for (int col = 0; col < cols; col++) {
+        int colMin = matrix[0][col]; // start with first row element
+        for (int row = 1; row < rows; row++) {
+            colMin = min(colMin, matrix[row][col]);
+        }
+        sumMin += colMin;
+    }
+
+    return sumMin / cols; // average of column minimums
+}
+
+int main() {
+    vector<vector<int>> matrix = {
+        {3, 5, 1},
+        {7, 2, 9},
+        {4, 8, 6}
+    };
+
+    cout << "Average of minimums in each column = "
+         << averageOfColumnMin(matrix) << endl;
+    return 0;
+}

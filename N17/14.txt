@@ -1,0 +1,17 @@
+int sumEven(int a[][100], int m, int n)
+{
+    int sum = 0;
+
+    for(int i = 0; i < m; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            if(a[i][j] % 2 == 0)
+            {
+                sum += a[i][j];
+            }
+        }
+    }
+
+    return sum;
+}

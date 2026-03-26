@@ -1,0 +1,41 @@
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+// Function to find the diagonal with the largest sum
+int largestDiagonalSum(const vector<vector<int>>& matrix) {
+    if (matrix.empty() || matrix[0].empty()) return 0;
+
+    int rows = matrix.size();
+    int cols = matrix[0].size();
+
+    // Map: diagonal index (i - j) → sum
+    unordered_map<int, int> diagSum;
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            diagSum[i - j] += matrix[i][j];
+        }
+    }
+
+    // Find maximum sum
+    int maxSum = INT_MIN;
+    for (auto& entry : diagSum) {
+        maxSum = max(maxSum, entry.second);
+    }
+
+    return maxSum;
+}
+
+int main() {
+    vector<vector<int>> matrix = {
+        {3, 5, 1},
+        {7, 2, 9},
+        {4, 8, 6}
+    };
+
+    cout << "Largest diagonal sum = "
+         << largestDiagonalSum(matrix) << endl;
+    return 0;
+}

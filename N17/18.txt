@@ -1,0 +1,30 @@
+#include <iostream>
+#include <vector>
+#include <algorithm> // for max_element
+
+using namespace std;
+
+// Function to compute sum of maximums in each row
+int sumOfRowMax(const vector<vector<int>>& matrix) {
+    int totalSum = 0;
+    for (const auto& row : matrix) {
+        if (!row.empty()) {
+            // Use std::max_element for cleaner code
+            int rowMax = *max_element(row.begin(), row.end());
+            totalSum += rowMax;
+        }
+    }
+    return totalSum;
+}
+
+int main() {
+    // Example matrix
+    vector<vector<int>> matrix = {
+        {3, 5, 1},
+        {7, 2, 9},
+        {4, 8, 6}
+    };
+
+    cout << "Sum of maximums in each row = " << sumOfRowMax(matrix) << endl;
+    return 0;
+}
